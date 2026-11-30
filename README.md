@@ -20,13 +20,9 @@ you save. The sensors don't exist yet, so for now it runs on simulated readings.
 
 ### <img src="assets/tracker.png" width="30" align="absmiddle"> [CoachBoard](https://github.com/AleSignorile12/CoachBoard)
 
-An iPhone and Mac app for coaching kids: the team list with moms, dads and their phone numbers, who's
-paid this month, which documents are still missing, birthdays, the practice calendar, and a translator
-for talking with kids who speak another language. It exports the team as a PDF with the kids and fields
-you choose, and makes monthly and season reports. On the Mac it has a glass sidebar and sortable tables,
-and both keep the same data through iCloud. Your own fee plans (monthly, quarterly or yearly), an optional
-registration, any currency and one-off charges like a kit or a tournament. It can lock with Face ID and
-has widgets for birthdays, payments and the next practice. On TestFlight now.
+An iPhone and Mac app for coaching a kids' team: who's on it, who has paid this month, which documents
+are missing, birthdays and practices, plus a translator for kids who speak another language. It syncs
+through iCloud and exports lists and reports as PDFs. On TestFlight now.
 
 *SwiftUI · Mac Catalyst · SwiftData + CloudKit · WidgetKit · translation with ML Kit and Apple Translation*
 
