@@ -18,15 +18,19 @@ you save. The sensors don't exist yet, so for now it runs on simulated readings.
 
 ![AquaSave: the water drop drains as a shower and a sink are used, then the credits go up in Rewards](art/aquasave.gif)
 
-### <img src="assets/byeclicky.png" width="30" align="absmiddle"> [ByeClicky](https://github.com/AleSignorile12/ByeClicky)
+### <img src="assets/tracker.png" width="30" align="absmiddle"> [CoachBoard](https://github.com/AleSignorile12/CoachBoard)
 
-A little assistant that sits next to your cursor. You hold Control + Option, ask it something, and
-it looks at your screen and points at the right button. It runs locally with Ollama, so nothing
-leaves your Mac.
+An iPhone and Mac app for coaching kids: the team list with moms, dads and their phone numbers, who's
+paid this month, which documents are still missing, birthdays, the practice calendar, and a translator
+for talking with kids who speak another language. It exports the team as a PDF with the kids and fields
+you choose, and makes monthly and season reports. On the Mac it has a glass sidebar and sortable tables,
+and both keep the same data through iCloud. Your own fee plans (monthly, quarterly or yearly), an optional
+registration, any currency and one-off charges like a kit or a tournament. It can lock with Face ID and
+has widgets for birthdays, payments and the next practice. On TestFlight now.
 
-*Swift · SwiftUI · ScreenCaptureKit · Speech · Ollama*
+*SwiftUI · Mac Catalyst · SwiftData + CloudKit · WidgetKit · translation with ML Kit and Apple Translation*
 
-![ByeClicky: you ask where Share is, and the blue cursor flies to the Share button](art/byeclicky.gif)
+![CoachBoard: kids get marked as paid, a birthday pops confetti, then the translator turns HELLO into BOK](art/tracker.gif)
 
 ### <img src="assets/senso.png" width="30" align="absmiddle"> [Sensow](https://github.com/AleSignorile12/Sensow)
 
@@ -47,6 +51,16 @@ thing. Still working on it.
 
 ![Dynisland: the notch opens for music, catches a dropped file and runs a timer](art/dynisland.gif)
 
+### <img src="assets/byeclicky.png" width="30" align="absmiddle"> [ByeClicky](https://github.com/AleSignorile12/ByeClicky)
+
+A little assistant that sits next to your cursor. You hold Control + Option, ask it something, and
+it looks at your screen and points at the right button. It runs locally with Ollama, so nothing
+leaves your Mac.
+
+*Swift · SwiftUI · ScreenCaptureKit · Speech · Ollama*
+
+![ByeClicky: you ask where Share is, and the blue cursor flies to the Share button](art/byeclicky.gif)
+
 ### <img src="assets/xsnow.png" width="30" align="absmiddle"> [X-Snow](https://github.com/AleSignorile12/X-Snow)
 
 A menu bar app that makes it snow on your Mac. The snow piles up on top of your windows and along
@@ -56,20 +70,6 @@ and wait for Santa to fly by.
 *Swift · AppKit · SpriteKit*
 
 ![X-Snow: snow falls on the desktop and piles up on the windows, Santa flies across, and a plow clears a window](art/xsnow.gif)
-
-### <img src="assets/tracker.png" width="30" align="absmiddle"> [CoachBoard](https://github.com/AleSignorile12/CoachBoard)
-
-An iPhone and Mac app for coaching kids: the team list with moms, dads and their phone numbers, who's
-paid this month, which documents are still missing, birthdays, the practice calendar, and a translator
-for talking with kids who speak another language. It exports the team as a PDF with the kids and fields
-you choose, and makes monthly and season reports. On the Mac it has a glass sidebar and sortable tables,
-and both keep the same data through iCloud. Your own fee plans (monthly, quarterly or yearly), an optional
-registration, any currency and one-off charges like a kit or a tournament. It can lock with Face ID and
-has widgets for birthdays, payments and the next practice. On TestFlight now.
-
-*SwiftUI · Mac Catalyst · SwiftData + CloudKit · WidgetKit · translation with ML Kit and Apple Translation*
-
-![CoachBoard: kids get marked as paid, a birthday pops confetti, then the translator turns HELLO into BOK](art/tracker.gif)
 
 ### <img src="assets/capjo.png" width="30" align="absmiddle"> [CapJo](https://github.com/AleSignorile12/CapJo)
 
