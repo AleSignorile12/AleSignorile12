@@ -8,6 +8,17 @@ I'm **Alessandro**, currently a student at the Apple Developer Academy and enrol
 
 # 🛠 What I'm building
 
+### <img src="assets/lyrix.png" width="30" align="absmiddle"> [Lyrix](https://github.com/AleSignorile12/Lyrix)
+
+A Mac and iPhone app that follows Spotify and Apple Music and lights up lyrics word by word. On Mac
+it has a full-screen stage with particle lyrics (Stardust) and Metal light visuals, a floating vinyl
+mini player, a desktop overlay, and widgets; on iPhone it adds Home Screen widgets and Live
+Activities. Everything runs locally on device. On TestFlight now.
+
+*SwiftUI · Metal · Core Animation · Core Audio · WidgetKit · ActivityKit*
+
+![Lyrix: chalk particles gather over the Beam light visual to form LYRIX, then sweep across the subtitle word by word](art/lyrix.gif)
+
 ### <img src="assets/aquasave.png" width="30" align="absmiddle"> [AquaSave](https://github.com/AleSignorile12/AquaSave-V2.0)
 
 An iPhone app for a family of small water sensors that clip onto taps and shower heads. It learns
@@ -81,4 +92,4 @@ the Apple Developer Academy.
 
 # 💻 Tech stack
 
-![Swift](https://img.shields.io/badge/Swift-F05138?style=for-the-badge&logo=swift&logoColor=white) ![SwiftUI](https://img.shields.io/badge/SwiftUI-0071E3?style=for-the-badge&logo=swift&logoColor=white) ![AppKit](https://img.shields.io/badge/AppKit-2C2C2E?style=for-the-badge) ![SwiftData](https://img.shields.io/badge/SwiftData-0A84FF?style=for-the-badge) ![CloudKit](https://img.shields.io/badge/CloudKit-3693F3?style=for-the-badge) ![WidgetKit](https://img.shields.io/badge/WidgetKit-1C1C1E?style=for-the-badge) ![Core ML](https://img.shields.io/badge/Core%20ML-009EF8?style=for-the-badge) ![watchOS](https://img.shields.io/badge/watchOS-1C1C1E?style=for-the-badge) ![AVFoundation](https://img.shields.io/badge/AVFoundation-3A3A3C?style=for-the-badge) ![ScreenCaptureKit](https://img.shields.io/badge/ScreenCaptureKit-1C1C1E?style=for-the-badge) ![SpriteKit](https://img.shields.io/badge/SpriteKit-2C2C2E?style=for-the-badge) ![Xcode](https://img.shields.io/badge/Xcode-147EFB?style=for-the-badge&logo=xcode&logoColor=white) ![Ollama](https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white) ![CocoaPods](https://img.shields.io/badge/CocoaPods-EE3322?style=for-the-badge&logo=cocoapods&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-F05138?style=for-the-badge&logo=swift&logoColor=white) ![SwiftUI](https://img.shields.io/badge/SwiftUI-0071E3?style=for-the-badge&logo=swift&logoColor=white) ![AppKit](https://img.shields.io/badge/AppKit-2C2C2E?style=for-the-badge) ![SwiftData](https://img.shields.io/badge/SwiftData-0A84FF?style=for-the-badge) ![CloudKit](https://img.shields.io/badge/CloudKit-3693F3?style=for-the-badge) ![WidgetKit](https://img.shields.io/badge/WidgetKit-1C1C1E?style=for-the-badge) ![ActivityKit](https://img.shields.io/badge/ActivityKit-2C2C2E?style=for-the-badge) ![Metal](https://img.shields.io/badge/Metal-4A4A4F?style=for-the-badge) ![Core ML](https://img.shields.io/badge/Core%20ML-009EF8?style=for-the-badge) ![watchOS](https://img.shields.io/badge/watchOS-1C1C1E?style=for-the-badge) ![AVFoundation](https://img.shields.io/badge/AVFoundation-3A3A3C?style=for-the-badge) ![ScreenCaptureKit](https://img.shields.io/badge/ScreenCaptureKit-1C1C1E?style=for-the-badge) ![SpriteKit](https://img.shields.io/badge/SpriteKit-2C2C2E?style=for-the-badge) ![Xcode](https://img.shields.io/badge/Xcode-147EFB?style=for-the-badge&logo=xcode&logoColor=white) ![Ollama](https://img.shields.io/badge/Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white) ![CocoaPods](https://img.shields.io/badge/CocoaPods-EE3322?style=for-the-badge&logo=cocoapods&logoColor=white)
