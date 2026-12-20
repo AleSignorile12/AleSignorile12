@@ -17,7 +17,7 @@ Activities. Everything runs locally on device. On TestFlight now.
 
 *SwiftUI · Metal · Core Animation · Core Audio · WidgetKit · ActivityKit*
 
-![Lyrix: chalk particles gather over the Beam light visual to form LYRIX, then sweep across the subtitle word by word](art/lyrix.gif)
+![Lyrix: pixel art of the Mac desktop with chalk particles forming LYRIX over the Beam light visual, lyrics lighting up word by word, and the spinning vinyl widget beside it](art/lyrix.gif)
 
 ### <img src="assets/aquasave.png" width="30" align="absmiddle"> [AquaSave](https://github.com/AleSignorile12/AquaSave-V2.0)
 
