@@ -1,4 +1,4 @@
-![Pixel art of a desk at night: ByeClicky's blue cursor and X-Snow's snow on the Mac, Dynisland in the notch, CoachBoard and CapJo on the phone and Sensow on the watch](art/desk.gif)
+![Pixel art of a desk at night: Snope's rider snowboarding down a snowy hill outside the window, ByeClicky's blue cursor and X-Snow's snow on the Mac, Dynisland in the notch, CoachBoard and CapJo on the phone and Sensow on the watch](art/desk.gif)
 
 ## Hey! 👋
 

@@ -362,12 +362,84 @@ def confetti(c, t, t0, ox, oy, n=16, seed=7, spread=14, lift=(18, 38), clip=None
 
 
 # ------------------------------------------------------------------ banner --
+# Snope's rider from behind: helmet, goggles, scarf, jacket, pack, trousers. The board is drawn along the snow.
+RIDER = ["..hhh.", "..hho.", "yyrrrr", ".grrr.", ".grrr.", ".bbbb.", ".b..b."]
+RIDER_COL = dict(h=WHITE, o=AMBER, y=AMBER, r=XRED, g=EMERALD, b=BLUE)
+KICKER = 25
+
+
+def hill(x):
+    """Top of the snow outside the desk window."""
+    y = 21 + (x - 8) * 0.5 + 0.7 * math.sin(x * 0.3)
+    return y - (x - KICKER + 5) * 0.5 if KICKER - 5 < x <= KICKER else y
+
+
+def pine(c, x, y, h):
+    for j in range(h):
+        w = 1 + j // 2
+        c.rect(x - w + 1, y - h + j, 2 * w - 1, 1, FRAME if j % 3 else GLOW)
+
+
+def snow_hill(c, i, n, view):
+    """Slope, pines, falling snow and the rider, who comes by once a loop and flips off a small jump."""
+    x0, y0, x1, y1 = view
+    v = Canvas(c.w, c.h)
+    v.px[:] = c.px
+    pine(v, 44, int(hill(44)) + 1, 9)
+    pine(v, 11, int(hill(11)) + 1, 8)
+    for x in range(x0, x1):
+        top = round(hill(x))
+        v.rect(x, top, 1, y1 - top, GLOW)
+        v.rect(x, top, 1, 1, WHITE)
+        low = top + 7 + round(1.5 * math.sin(x * 0.35 + 2))
+        v.rect(x, low, 1, max(0, y1 - low), SKY)
+
+    # down the hill, in the air from the lip of the jump
+    x = lerp(x0 - 6, x1 + 7, i / (n - 6))
+    land = KICKER + 14
+    air = KICKER < x < land
+    foot = hill(x)
+    turns = 0
+    if air:
+        p = (x - KICKER) / (land - KICKER)
+        foot = lerp(hill(KICKER), hill(land), p) - 4 * p * (1 - p) * 6
+        turns = -round(ease_io(p) * 4) % 4
+    # the track, until fresh snow covers it
+    for tx in range(x0, min(x1, int(x) - 2)):
+        if not KICKER < tx < land and (i < n - 10 or (tx * 7 + i) % 5 > (i - n + 10) / 2):
+            v.set(tx, round(hill(tx)) + 1, SKY)
+    fx, fy = round(x), round(foot)
+    rows = [row for row in RIDER]
+    board = "kkkkkkkk"
+    if air:
+        rows = ["." + row + "." for row in rows] + [board]
+        for _ in range(turns):
+            rows = ["".join(col) for col in zip(*rows[::-1])]
+        v.sprite(fx - len(rows[0]) // 2, fy - 4 - len(rows) // 2, rows, dict(RIDER_COL, k=AMBER))
+    else:
+        v.sprite(fx - 3, fy - 8, rows, RIDER_COL)
+        for bx in range(fx - 4, fx + 4):
+            v.set(bx, round(hill(bx)) - 1 if bx <= KICKER or fx > KICKER else fy - 1, AMBER)
+        for k in range(3):
+            if (i + k) % 3:
+                v.set(fx - 5 - k * 2, round(hill(fx - 5 - k * 2)) - 1 - (i + k) % 3, WHITE)
+
+    # snowfall: each flake falls a whole number of windows per loop
+    for k in range(22):
+        near = k % 3 == 0
+        drop = (k * 13 + i * (2 if near else 1) * (y1 - y0) / n) % (y1 - y0)
+        sway = 1.5 * math.sin(2 * math.pi * (i / n + k * 0.37))
+        v.set(x0 + (k * 17 + 5 + sway) % (x1 - x0), y0 + drop, WHITE if near else GLOW)
+    for y in range(y0, y1):
+        c.px[y * c.w + x0: y * c.w + x1] = v.px[y * c.w + x0: y * c.w + x1]
+
+
 def desk(i, n):
     T = 5.12
     t = i / n * T
     c = Canvas(160, 96, WALL)
 
-    # window: night sky, moon, stars, hills with a few lights
+    # window: night sky, moon, stars, and Snope's rider going down a snowy slope
     gx0, gy0, gx1, gy1 = 8, 8, 48, 44
     sky = [(0, INK), (12, INK), (20, WALL), (28, WALL2), (36, FRAME)]
     for y in range(gy0, gy1):
@@ -397,16 +469,13 @@ def desk(i, n):
             if gx0 <= x < gx1 and gy0 <= y < gy1:
                 c.set(x, y, col)
                 c.set(x - 1, y, col)
-    for x in range(gx0, gx1):
-        top = 38 + round(2 * math.sin(x * 0.25) + 1.5 * math.sin(x * 0.11 + 1))
-        c.rect(x, top, 1, gy1 - top, INK)
-    for k, (lx, ly) in enumerate([(12, 41), (19, 40), (33, 42), (42, 41)]):
-        if (i // 8 + k) % 3:
-            c.set(lx, ly, AMBER)
+    snow_hill(c, i, n, (gx0, gy0, gx1, gy1))
     c.box(6, 6, 44, 40, FRAME)
     c.box(7, 7, 42, 38, FRAME)
     c.rect(27, 8, 2, 36, FRAME)
-    c.rect(8, 25, 40, 2, FRAME)
+    # snow caught on the frame
+    for x, w in ((8, 7), (21, 6), (29, 5), (40, 8)):
+        c.rect(x, 43, w, 1, WHITE)
     c.rect(4, 46, 48, 2, ALU2)
 
     # clock: the second hand does one lap per loop
