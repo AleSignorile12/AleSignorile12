@@ -362,16 +362,16 @@ def confetti(c, t, t0, ox, oy, n=16, seed=7, spread=14, lift=(18, 38), clip=None
 
 
 # ------------------------------------------------------------------ banner --
-# Snope's rider from behind: helmet, goggles, scarf, jacket, pack, trousers. The board is drawn along the snow.
-RIDER = ["..hhh.", "..hho.", "yyrrrr", ".grrr.", ".grrr.", ".bbbb.", ".b..b."]
-RIDER_COL = dict(h=WHITE, o=AMBER, y=AMBER, r=XRED, g=EMERALD, b=BLUE)
-KICKER = 25
+# Snope's rider from behind: helmet, scarf, jacket, pack, trousers. The board is drawn along the snow.
+RIDER = [".hh.", "yrrr", "grr.", ".bb."]
+RIDER_COL = dict(h=WHITE, y=AMBER, r=XRED, g=EMERALD, b=BLUE)
+KICKER = 30
 
 
 def hill(x):
     """Top of the snow outside the desk window."""
-    y = 21 + (x - 8) * 0.5 + 0.7 * math.sin(x * 0.3)
-    return y - (x - KICKER + 5) * 0.5 if KICKER - 5 < x <= KICKER else y
+    y = 27 + (x - 8) * 0.3 + 0.7 * math.sin(x * 0.3)
+    return y - (x - KICKER + 3) * 0.5 if KICKER - 3 < x <= KICKER else y
 
 
 def pine(c, x, y, h):
@@ -385,24 +385,24 @@ def snow_hill(c, i, n, view):
     x0, y0, x1, y1 = view
     v = Canvas(c.w, c.h)
     v.px[:] = c.px
-    pine(v, 44, int(hill(44)) + 1, 9)
-    pine(v, 11, int(hill(11)) + 1, 8)
+    pine(v, 44, int(hill(44)) + 1, 5)
+    pine(v, 11, int(hill(11)) + 1, 5)
     for x in range(x0, x1):
         top = round(hill(x))
         v.rect(x, top, 1, y1 - top, GLOW)
         v.rect(x, top, 1, 1, WHITE)
-        low = top + 7 + round(1.5 * math.sin(x * 0.35 + 2))
+        low = top + 5 + round(1.5 * math.sin(x * 0.35 + 2))
         v.rect(x, low, 1, max(0, y1 - low), SKY)
 
     # down the hill, in the air from the lip of the jump
     x = lerp(x0 - 6, x1 + 7, i / (n - 6))
-    land = KICKER + 14
+    land = KICKER + 11
     air = KICKER < x < land
     foot = hill(x)
     turns = 0
     if air:
         p = (x - KICKER) / (land - KICKER)
-        foot = lerp(hill(KICKER), hill(land), p) - 4 * p * (1 - p) * 6
+        foot = lerp(hill(KICKER), hill(land), p) - 4 * p * (1 - p) * 5
         turns = -round(ease_io(p) * 4) % 4
     # the track, until fresh snow covers it
     for tx in range(x0, min(x1, int(x) - 2)):
@@ -410,19 +410,19 @@ def snow_hill(c, i, n, view):
             v.set(tx, round(hill(tx)) + 1, SKY)
     fx, fy = round(x), round(foot)
     rows = [row for row in RIDER]
-    board = "kkkkkkkk"
+    board = "kkkkkk"
     if air:
         rows = ["." + row + "." for row in rows] + [board]
         for _ in range(turns):
             rows = ["".join(col) for col in zip(*rows[::-1])]
-        v.sprite(fx - len(rows[0]) // 2, fy - 4 - len(rows) // 2, rows, dict(RIDER_COL, k=AMBER))
+        v.sprite(fx - len(rows[0]) // 2, fy - 3 - len(rows) // 2, rows, dict(RIDER_COL, k=AMBER))
     else:
-        v.sprite(fx - 3, fy - 8, rows, RIDER_COL)
-        for bx in range(fx - 4, fx + 4):
+        v.sprite(fx - 2, fy - 5, rows, RIDER_COL)
+        for bx in range(fx - 3, fx + 2):
             v.set(bx, round(hill(bx)) - 1 if bx <= KICKER or fx > KICKER else fy - 1, AMBER)
-        for k in range(3):
+        for k in range(2):
             if (i + k) % 3:
-                v.set(fx - 5 - k * 2, round(hill(fx - 5 - k * 2)) - 1 - (i + k) % 3, WHITE)
+                v.set(fx - 4 - k * 2, round(hill(fx - 4 - k * 2)) - 1 - (i + k) % 2, WHITE)
 
     # snowfall: each flake falls a whole number of windows per loop
     for k in range(22):
